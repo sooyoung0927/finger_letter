@@ -1,0 +1,72 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100dvh;
+  overflow: hidden;
+  background: #111;
+  color: #fff;
+  font-family: system-ui, sans-serif;
+}
+
+/* 화면에는 canvas만 보여 준다. display: none이면 영상이 멈추는 브라우저가 있다. */
+#video {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#intro {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+#intro[hidden] {
+  display: none;
+}
+
+#intro h1,
+#intro p {
+  margin: 0;
+}
+
+#status {
+  min-height: 1.6em;
+  color: #ffd84d;
+}
+
+#start {
+  padding: 14px 36px;
+  border: 0;
+  border-radius: 999px;
+  background: #ffd84d;
+  color: #111;
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#start:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
