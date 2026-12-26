@@ -24,7 +24,9 @@ export function render(
   for (const { hand, points } of hands) {
     const fontSize = Math.min(Math.max(handSize(points) * 0.2, 16), 44);
     const active = activeFinger(hand);
-    for (const finger of FINGERS) {
+    // 강조된 글자가 옆 글자에 가리지 않게 마지막에 그린다.
+    const order = [...FINGERS].sort((a, b) => Number(a === active) - Number(b === active));
+    for (const finger of order) {
       // 글자는 그대로 두고 좌표만 뒤집는다.
       const tip = points[FINGER_TIPS[finger]];
       const mirrored = { x: canvas.width - tip.x, y: tip.y };

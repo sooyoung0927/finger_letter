@@ -6,7 +6,7 @@ export interface Word {
   label: string;
   /** 소리 내어 읽을 말 */
   speech: string;
-  /** public/sounds/ 안의 파일 이름. 사용자가 바꾼 단어에는 없다. */
+  /** public/sounds/ 안의 파일 이름(확장자 제외). 사용자가 바꾼 단어에는 없다. */
   sound?: string;
 }
 
@@ -14,16 +14,16 @@ export const FINGERS: readonly Finger[] = ['index', 'middle', 'ring', 'pinky'];
 
 export const DEFAULT_WORDS: Record<Hand, Record<Finger, Word>> = {
   left: {
-    pinky: { label: 'Happy', speech: 'Happy', sound: 'happy.mp3' },
-    ring: { label: 'New', speech: 'New', sound: 'new.mp3' },
-    middle: { label: 'Year', speech: 'Year', sound: 'year.mp3' },
-    index: { label: 'and', speech: 'and', sound: 'and.mp3' },
+    pinky: { label: 'Happy', speech: 'Happy', sound: 'happy' },
+    ring: { label: 'New', speech: 'New', sound: 'new' },
+    middle: { label: 'Year', speech: 'Year', sound: 'year' },
+    index: { label: 'and', speech: 'and', sound: 'and' },
   },
   right: {
-    index: { label: 'Goodbye', speech: 'Goodbye', sound: 'goodbye.mp3' },
-    middle: { label: '2026', speech: 'twenty twenty-six', sound: '2026.mp3' },
-    ring: { label: 'Welcome', speech: 'Welcome', sound: 'welcome.mp3' },
-    pinky: { label: '2027', speech: 'twenty twenty-seven', sound: '2027.mp3' },
+    index: { label: 'Goodbye', speech: 'Goodbye', sound: 'goodbye' },
+    middle: { label: '2026', speech: 'twenty twenty-six', sound: '2026' },
+    ring: { label: 'Welcome', speech: 'Welcome', sound: 'welcome' },
+    pinky: { label: '2027', speech: 'twenty twenty-seven', sound: '2027' },
   },
 };
 
@@ -36,6 +36,12 @@ let customLabels = loadCustomLabels();
 export function getWord(hand: Hand, finger: Finger): Word {
   const custom = customLabels[hand][finger];
   return custom ? { label: custom, speech: custom } : DEFAULT_WORDS[hand][finger];
+}
+
+export function allWords(): Word[] {
+  return (['left', 'right'] as const).flatMap((hand) =>
+    FINGERS.map((finger) => getWord(hand, finger)),
+  );
 }
 
 /** 빈 글자나 기본 단어와 같은 글자를 넣으면 기본값으로 돌아간다. */

@@ -21,7 +21,7 @@ const SCREEN_ORDER: [Hand, Finger[]][] = [
 ];
 const MAX_LENGTH = 20;
 
-export function setupWordEditor(): void {
+export function setupWordEditor(onClose: () => void): void {
   const dialog = document.querySelector<HTMLDialogElement>('#word-dialog')!;
   const fields = document.querySelector<HTMLElement>('#word-fields')!;
   const refreshers: (() => void)[] = [];
@@ -48,6 +48,7 @@ export function setupWordEditor(): void {
     fields.append(group);
   }
 
+  dialog.addEventListener('close', onClose);
   document.querySelector('#edit-words')!.addEventListener('click', () => {
     refresh();
     dialog.showModal();

@@ -25,6 +25,19 @@
         <form method="dialog"><button class="primary">완료</button></form>
       </div>
     </dialog>
+    <div id="record-controls" hidden>
+      <p id="record-note" role="status"></p>
+      <button id="record" type="button">● 녹화 시작</button>
+    </div>
+    <dialog id="preview-dialog" aria-labelledby="preview-title">
+      <h2 id="preview-title">녹화본</h2>
+      <video id="preview" controls playsinline></video>
+      <p>내려받지 않고 닫으면 녹화본이 사라져요.</p>
+      <div class="actions">
+        <form method="dialog"><button>닫기</button></form>
+        <a id="download" class="primary">내려받기</a>
+      </div>
+    </dialog>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

@@ -78,7 +78,9 @@ body {
 }
 
 #edit-words,
-#word-dialog button {
+#record,
+dialog button,
+dialog a {
   padding: 10px 18px;
   border: 1px solid #666;
   border-radius: 999px;
@@ -88,7 +90,7 @@ body {
   cursor: pointer;
 }
 
-#word-dialog {
+dialog {
   width: min(560px, calc(100% - 32px));
   padding: 24px;
   border: 1px solid #444;
@@ -97,12 +99,12 @@ body {
   color: #fff;
 }
 
-#word-dialog::backdrop {
+dialog::backdrop {
   background: rgb(0 0 0 / 50%);
 }
 
-#word-dialog h2,
-#word-dialog p {
+dialog h2,
+dialog p {
   margin: 0 0 12px;
 }
 
@@ -137,13 +139,14 @@ body {
   font-size: 1rem;
 }
 
-#word-dialog .actions {
+dialog .actions {
   display: flex;
   justify-content: space-between;
   gap: 10px;
 }
 
-#word-dialog button.primary {
+dialog .primary {
+  text-decoration: none;
   border-color: #ffd84d;
   background: #ffd84d;
   color: #111;
@@ -154,4 +157,43 @@ body {
   #word-dialog fieldset {
     grid-template-columns: repeat(2, 1fr);
   }
+}
+
+#record-controls {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  transform: translateX(-50%);
+}
+
+#record-controls[hidden] {
+  display: none;
+}
+
+#record-note {
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: rgb(0 0 0 / 70%);
+  color: #ffd84d;
+}
+
+#record-note:empty {
+  display: none;
+}
+
+#record.recording {
+  border-color: #e5383b;
+  background: #e5383b;
+}
+
+#preview {
+  display: block;
+  width: 100%;
+  max-height: 60dvh;
+  margin-bottom: 12px;
+  background: #000;
 }

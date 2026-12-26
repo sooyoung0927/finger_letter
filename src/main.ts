@@ -1,6 +1,7 @@
 import { startCamera, stopCamera } from './camera';
 import { HandTracker } from './handTracker';
 import { PinchDetector } from './pinch';
+import { setupRecorder } from './recorder';
 import { render } from './render';
 import { SoundPlayer } from './sound';
 import { getWord } from './words';
@@ -13,9 +14,10 @@ const startButton = document.querySelector<HTMLButtonElement>('#start')!;
 const status = document.querySelector<HTMLElement>('#status')!;
 const ctx = canvas.getContext('2d')!;
 
-setupWordEditor();
-
 let sound: SoundPlayer | undefined;
+
+// 단어를 바꾸고 창을 닫으면 새 단어의 음성을 준비한다.
+setupWordEditor(() => void sound?.load());
 
 startButton.addEventListener('click', async () => {
   startButton.disabled = true;
@@ -27,6 +29,7 @@ startButton.addEventListener('click', async () => {
     const [tracker] = await Promise.all([HandTracker.create(), sound.load()]);
     intro.hidden = true;
     runLoop(tracker, sound);
+    setupRecorder(canvas, sound);
   } catch (error) {
     console.error(error);
     stopCamera(video);
@@ -46,8 +49,10 @@ function runLoop(tracker: HandTracker, sound: SoundPlayer): void {
     lastVideoTime = video.currentTime;
 
     const hands = tracker.detect(video, now);
-    for (const { hand, finger } of pinches.update(hands, now)) {
-      sound.play(getWord(hand, finger));
+    const started = pinches.update(hands, now);
+    // 글자를 바꾸거나 녹화본을 보는 동안에는 소리를 내지 않는다.
+    if (!document.querySelector('dialog[open]')) {
+      for (const { hand, finger } of started) sound.play(getWord(hand, finger));
     }
     render(ctx, video, hands, (hand) => pinches.activeFinger(hand));
   };
