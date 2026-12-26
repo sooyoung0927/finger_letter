@@ -7,6 +7,7 @@ export function render(
   video: HTMLVideoElement,
   hands: TrackedHand[],
   activeFinger: (hand: Hand) => Finger | null,
+  drawEffects: () => void,
 ): void {
   const { canvas } = ctx;
   if (canvas.width !== video.videoWidth || canvas.height !== video.videoHeight) {
@@ -20,6 +21,9 @@ export function render(
   ctx.scale(-1, 1);
   ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
   ctx.restore();
+
+  // 글자가 가리지 않게 효과를 먼저 그린다.
+  drawEffects();
 
   for (const { hand, points } of hands) {
     const fontSize = Math.min(Math.max(handSize(points) * 0.2, 16), 44);
@@ -47,7 +51,7 @@ function drawLabel(
   ctx.textAlign = 'center';
   ctx.textBaseline = 'bottom';
   ctx.lineJoin = 'round';
-  ctx.lineWidth = size * 0.25;
+  ctx.lineWidth = size * 0.12;
   ctx.strokeStyle = '#111';
   ctx.fillStyle = active ? '#ffd84d' : '#fff';
 

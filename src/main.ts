@@ -1,10 +1,12 @@
 import { startCamera, stopCamera } from './camera';
+import { Confetti } from './confetti';
 import { HandTracker } from './handTracker';
-import { PinchDetector } from './pinch';
+import { FINGER_TIPS, PinchDetector } from './pinch';
 import { setupRecorder } from './recorder';
 import { render } from './render';
 import { SoundPlayer } from './sound';
 import { getWord } from './words';
+import { WaveDetector } from './wave';
 import { setupWordEditor } from './wordEditor';
 
 const video = document.querySelector<HTMLVideoElement>('#video')!;
@@ -40,6 +42,8 @@ startButton.addEventListener('click', async () => {
 
 function runLoop(tracker: HandTracker, sound: SoundPlayer): void {
   const pinches = new PinchDetector();
+  const waves = new WaveDetector();
+  const confetti = new Confetti();
   let lastVideoTime = -1;
 
   const frame = (now: number) => {
@@ -50,11 +54,27 @@ function runLoop(tracker: HandTracker, sound: SoundPlayer): void {
 
     const hands = tracker.detect(video, now);
     const started = pinches.update(hands, now);
-    // 글자를 바꾸거나 녹화본을 보는 동안에는 소리를 내지 않는다.
+    const waved = waves.update(hands, now);
+    // 글자를 바꾸거나 녹화본을 보는 동안에는 반응하지 않는다.
     if (!document.querySelector('dialog[open]')) {
       for (const { hand, finger } of started) sound.play(getWord(hand, finger));
+      if (waved) {
+        const tips = hands.flatMap(({ points }) =>
+          Object.values(FINGER_TIPS).map((i) => ({
+            x: video.videoWidth - points[i].x,
+            y: points[i].y,
+          })),
+        );
+        confetti.burst(tips, video.videoHeight);
+      }
     }
-    render(ctx, video, hands, (hand) => pinches.activeFinger(hand));
+    render(
+      ctx,
+      video,
+      hands,
+      (hand) => pinches.activeFinger(hand),
+      () => confetti.draw(ctx, now),
+    );
   };
   requestAnimationFrame(frame);
 }
