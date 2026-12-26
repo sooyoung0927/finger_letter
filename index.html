@@ -15,6 +15,16 @@
       <button id="start" type="button">시작하기</button>
       <p id="status" role="status"></p>
     </div>
+    <button id="edit-words" type="button">글자 바꾸기</button>
+    <dialog id="word-dialog" aria-labelledby="word-title">
+      <h2 id="word-title">글자 바꾸기</h2>
+      <p>입력하면 바로 저장돼요. 비워 두면 기본 단어를 써요.</p>
+      <div id="word-fields"></div>
+      <div class="actions">
+        <button id="reset-words" type="button">기본값으로 되돌리기</button>
+        <form method="dialog"><button class="primary">완료</button></form>
+      </div>
+    </dialog>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

@@ -3,7 +3,8 @@ import { HandTracker } from './handTracker';
 import { PinchDetector } from './pinch';
 import { render } from './render';
 import { SoundPlayer } from './sound';
-import { WORDS } from './words';
+import { getWord } from './words';
+import { setupWordEditor } from './wordEditor';
 
 const video = document.querySelector<HTMLVideoElement>('#video')!;
 const canvas = document.querySelector<HTMLCanvasElement>('#canvas')!;
@@ -11,6 +12,8 @@ const intro = document.querySelector<HTMLElement>('#intro')!;
 const startButton = document.querySelector<HTMLButtonElement>('#start')!;
 const status = document.querySelector<HTMLElement>('#status')!;
 const ctx = canvas.getContext('2d')!;
+
+setupWordEditor();
 
 let sound: SoundPlayer | undefined;
 
@@ -44,7 +47,7 @@ function runLoop(tracker: HandTracker, sound: SoundPlayer): void {
 
     const hands = tracker.detect(video, now);
     for (const { hand, finger } of pinches.update(hands, now)) {
-      sound.play(WORDS[hand][finger]);
+      sound.play(getWord(hand, finger));
     }
     render(ctx, video, hands, (hand) => pinches.activeFinger(hand));
   };

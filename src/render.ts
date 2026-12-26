@@ -1,6 +1,6 @@
 import { handSize, type Point, type TrackedHand } from './handTracker';
 import { FINGER_TIPS } from './pinch';
-import { FINGERS, WORDS, type Finger, type Hand } from './words';
+import { FINGERS, getWord, type Finger, type Hand } from './words';
 
 export function render(
   ctx: CanvasRenderingContext2D,
@@ -28,7 +28,7 @@ export function render(
       // 글자는 그대로 두고 좌표만 뒤집는다.
       const tip = points[FINGER_TIPS[finger]];
       const mirrored = { x: canvas.width - tip.x, y: tip.y };
-      drawLabel(ctx, WORDS[hand][finger].label, mirrored, fontSize, finger === active);
+      drawLabel(ctx, getWord(hand, finger).label, mirrored, fontSize, finger === active);
     }
   }
 }

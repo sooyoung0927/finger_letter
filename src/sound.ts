@@ -1,4 +1,4 @@
-import { WORDS, type Word } from './words';
+import { DEFAULT_WORDS, type Word } from './words';
 
 /** mp3가 있으면 Web Audio로 재생하고, 없으면 SpeechSynthesis로 읽는다. */
 export class SoundPlayer {
@@ -16,12 +16,12 @@ export class SoundPlayer {
   }
 
   async load(): Promise<void> {
-    const words = Object.values(WORDS).flatMap((fingers) => Object.values(fingers));
-    await Promise.all(words.map((word) => this.loadFile(word.sound)));
+    const words = Object.values(DEFAULT_WORDS).flatMap((fingers) => Object.values(fingers));
+    await Promise.all(words.map(({ sound }) => sound && this.loadFile(sound)));
   }
 
   play(word: Word): void {
-    const buffer = this.buffers.get(word.sound);
+    const buffer = word.sound && this.buffers.get(word.sound);
     if (buffer) {
       const source = this.context.createBufferSource();
       source.buffer = buffer;
@@ -46,9 +46,12 @@ export class SoundPlayer {
 
 function speak(text: string): void {
   const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = 'en-US';
+  // 영어 음성은 한글을 읽지 못하므로 한글이 있으면 한국어 음성을 쓴다.
+  utterance.lang = /[ㄱ-ㅎㅏ-ㅣ가-힣]/.test(text) ? 'ko-KR' : 'en-US';
   // 기기에 설치된 음성이 네트워크 음성보다 반응이 빠르다.
-  const voices = speechSynthesis.getVoices().filter((v) => v.lang.replace('_', '-') === 'en-US');
+  const voices = speechSynthesis
+    .getVoices()
+    .filter((v) => v.lang.replace('_', '-') === utterance.lang);
   utterance.voice = voices.find((v) => v.localService) ?? voices[0] ?? null;
   speechSynthesis.speak(utterance);
 }
