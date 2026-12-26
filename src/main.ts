@@ -1,6 +1,8 @@
 import { startCamera, stopCamera } from './camera';
 import { Confetti } from './confetti';
+import { Firework } from './firework';
 import { HandTracker } from './handTracker';
+import { PhraseDetector } from './phrase';
 import { FINGER_TIPS, PinchDetector } from './pinch';
 import { setupRecorder } from './recorder';
 import { render } from './render';
@@ -44,6 +46,8 @@ function runLoop(tracker: HandTracker, sound: SoundPlayer): void {
   const pinches = new PinchDetector();
   const waves = new WaveDetector();
   const confetti = new Confetti();
+  const phrase = new PhraseDetector();
+  const firework = new Firework();
   let lastVideoTime = -1;
 
   const frame = (now: number) => {
@@ -57,7 +61,11 @@ function runLoop(tracker: HandTracker, sound: SoundPlayer): void {
     const waved = waves.update(hands, now);
     // 글자를 바꾸거나 녹화본을 보는 동안에는 반응하지 않는다.
     if (!document.querySelector('dialog[open]')) {
-      for (const { hand, finger } of started) sound.play(getWord(hand, finger));
+      for (const { hand, finger } of started) {
+        const word = getWord(hand, finger);
+        sound.play(word);
+        if (phrase.push(word.label, now)) firework.launch(now);
+      }
       if (waved) {
         const tips = hands.flatMap(({ points }) =>
           Object.values(FINGER_TIPS).map((i) => ({
@@ -73,7 +81,10 @@ function runLoop(tracker: HandTracker, sound: SoundPlayer): void {
       video,
       hands,
       (hand) => pinches.activeFinger(hand),
-      () => confetti.draw(ctx, now),
+      () => {
+        firework.draw(ctx, now);
+        confetti.draw(ctx, now);
+      },
     );
   };
   requestAnimationFrame(frame);
