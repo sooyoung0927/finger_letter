@@ -25,8 +25,10 @@ export function render(
   // 글자가 가리지 않게 효과를 먼저 그린다.
   drawEffects();
 
+  // 글자 크기 제한은 720p 기준이므로 해상도에 맞춰 키운다.
+  const scale = Math.min(canvas.width, canvas.height) / 720;
   for (const { hand, points } of hands) {
-    const fontSize = Math.min(Math.max(handSize(points) * 0.15, 12), 33);
+    const fontSize = Math.min(Math.max(handSize(points) * 0.15, 12 * scale), 33 * scale);
     const active = activeFinger(hand);
     // 강조된 글자가 옆 글자에 가리지 않게 마지막에 그린다.
     const order = [...FINGERS].sort((a, b) => Number(a === active) - Number(b === active));

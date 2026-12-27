@@ -8,7 +8,7 @@ const MIME_TYPES = [
   'video/mp4',
 ];
 const FPS = 30;
-const VIDEO_BITS_PER_SECOND = 6_000_000;
+const VIDEO_BITS_PER_SECOND = 12_000_000;
 
 export function setupRecorder(canvas: HTMLCanvasElement, sound: SoundPlayer): void {
   const controls = document.querySelector<HTMLElement>('#record-controls')!;
