@@ -26,7 +26,7 @@ export function render(
   drawEffects();
 
   for (const { hand, points } of hands) {
-    const fontSize = Math.min(Math.max(handSize(points) * 0.2, 16), 44);
+    const fontSize = Math.min(Math.max(handSize(points) * 0.15, 12), 33);
     const active = activeFinger(hand);
     // 강조된 글자가 옆 글자에 가리지 않게 마지막에 그린다.
     const order = [...FINGERS].sort((a, b) => Number(a === active) - Number(b === active));
